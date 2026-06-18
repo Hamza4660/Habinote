@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Habinote — Build habits that stick</title>
+  <meta name="description" content="Habinote is a beautiful habit tracker to build routines, keep streaks alive, and watch your progress grow. Eight accent themes in light or dark, deep stats, and a heatmap of your consistency." />
+  <meta name="theme-color" content="#0a1424" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Habinote — Build habits that stick" />
+  <meta property="og:description" content="A beautiful, customizable habit tracker. Keep streaks alive and watch your progress grow." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/gallery/01.png" />
+
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="1024x1024" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- scroll progress + animated aurora backdrop -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav">
+    <div class="container nav__inner">
+      <a href="#top" class="brand" aria-label="Habinote home">
+        <img src="assets/logo.png" alt="Habinote" class="brand__icon" />
+        <span class="brand__name">Habinote</span>
+      </a>
+
+      <nav class="nav__links" aria-label="Primary">
+        <a href="#features">Features</a>
+        <a href="#themes">Themes</a>
+        <a href="#screens">Screens</a>
+        <a href="#download">Download</a>
+      </nav>
+
+      <div class="nav__right">
+        <div class="theme-switcher" id="themeSwitcher" role="group" aria-label="Choose an accent color">
+          <button class="swatch" data-accent="blue"   style="--sw:#0A84FF" aria-label="Blue accent"></button>
+          <button class="swatch" data-accent="green"  style="--sw:#32D74B" aria-label="Green accent"></button>
+          <button class="swatch" data-accent="orange" style="--sw:#FF9F0A" aria-label="Orange accent"></button>
+          <button class="swatch" data-accent="purple" style="--sw:#BF5AF2" aria-label="Purple accent"></button>
+          <button class="swatch" data-accent="pink"   style="--sw:#FF375F" aria-label="Pink accent"></button>
+          <button class="swatch" data-accent="indigo" style="--sw:#5E5CE6" aria-label="Indigo accent"></button>
+          <button class="swatch" data-accent="mint"   style="--sw:#00C7BE" aria-label="Mint accent"></button>
+          <button class="swatch" data-accent="rose"   style="--sw:#FF6B9D" aria-label="Rose accent"></button>
+        </div>
+        <button class="mode-toggle" id="modeToggle" aria-label="Toggle light or dark mode">
+          <svg class="mode-toggle__moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12.7 2.3a1 1 0 0 0-1.1 1.4 7 7 0 0 1-9.2 9.2 1 1 0 0 0-1.3 1.3A9 9 0 1 0 12.7 2.3Z"/></svg>
+          <svg class="mode-toggle__sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 17a5 5 0 1 1 0-10 5 5 0 0 1 0 10Zm0-15a1 1 0 0 1 1 1v1a1 1 0 0 1-2 0V3a1 1 0 0 1 1-1Zm0 17a1 1 0 0 1 1 1v1a1 1 0 0 1-2 0v-1a1 1 0 0 1 1-1ZM4 11a1 1 0 0 1 0 2H3a1 1 0 0 1 0-2h1Zm17 0a1 1 0 0 1 0 2h-1a1 1 0 0 1 0-2h1ZM5.6 4.2l.7.7A1 1 0 0 1 4.9 6.3l-.7-.7a1 1 0 0 1 1.4-1.4Zm12.8 12.8.7.7a1 1 0 0 1-1.4 1.4l-.7-.7a1 1 0 0 1 1.4-1.4ZM18.4 4.2A1 1 0 0 1 19.8 5.6l-.7.7a1 1 0 0 1-1.4-1.4l.7-.7ZM5.6 17l-.7.7A1 1 0 0 1 3.5 16.3l.7-.7A1 1 0 0 1 5.6 17Z"/></svg>
+        </button>
+        <a href="#download" class="btn btn--primary btn--sm nav__cta">Get the app</a>
+        <button class="nav__burger" id="burger" aria-label="Menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="hero__glow" aria-hidden="true"></div>
+      <div class="container hero__inner">
+        <div class="hero__copy reveal">
+          <span class="eyebrow">Habit tracker · iPhone</span>
+          <h1 class="hero__title">Build habits that <span class="grad">actually stick</span>.</h1>
+          <p class="hero__sub">Habinote turns your daily routine into something you look forward to —
+            keep streaks alive, see your progress add up, and make it truly yours with eight themes in light or dark.</p>
+
+          <div class="hero__cta">
+            <a class="appstore-badge" data-appstore href="#" aria-label="Download on the App Store">
+              <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M16.36 12.83c.02 2.3 2.02 3.07 2.04 3.08-.02.05-.32 1.1-1.06 2.18-.64.94-1.3 1.87-2.35 1.89-1.02.02-1.35-.6-2.52-.6-1.17 0-1.54.58-2.5.62-1 .04-1.77-1.01-2.42-1.95-1.32-1.92-2.33-5.42-.97-7.78.67-1.17 1.88-1.91 3.19-1.93.99-.02 1.92.66 2.52.66.6 0 1.74-.82 2.93-.7.5.02 1.9.2 2.8 1.52-.07.05-1.67.98-1.65 2.92M14.5 6.9c.53-.64.89-1.53.79-2.42-.76.03-1.69.51-2.24 1.15-.49.56-.92 1.47-.8 2.33.85.07 1.71-.43 2.25-1.06"/></svg>
+              <span class="appstore-badge__txt"><small>Download on the</small><strong>App Store</strong></span>
+            </a>
+            <div class="hero__rating">
+              <div class="stars" aria-hidden="true">★★★★★</div>
+              <span>Loved by habit builders</span>
+            </div>
+          </div>
+
+          <ul class="hero__points">
+            <li><i class="dot"></i> 8 accent themes — light &amp; dark</li>
+            <li><i class="dot"></i> Streaks, stats &amp; a consistency heatmap</li>
+            <li><i class="dot"></i> Private — your data stays on device</li>
+          </ul>
+        </div>
+
+        <div class="hero__device reveal">
+          <div class="phone phone--float">
+            <div class="phone__notch"></div>
+            <img id="heroShot" src="assets/hero-dark-blue.png" alt="Habinote habits screen" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ STAT STRIP ============ -->
+    <section class="strip">
+      <div class="container strip__inner">
+        <div class="strip__item reveal"><b data-count="472">0</b><span>Completions tracked</span></div>
+        <div class="strip__item reveal"><b data-count="66">0</b><span>Longest streak (days)</span></div>
+        <div class="strip__item reveal"><b data-count="16">0</b><span>Light &amp; dark looks</span></div>
+        <div class="strip__item reveal"><b data-count="100" data-suffix="%">0</b><span>On‑device privacy</span></div>
+      </div>
+    </section>
+
+    <!-- ============ FEATURES ============ -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="eyebrow">Everything you need</span>
+          <h2>Designed to keep you <span class="grad">coming back</span></h2>
+          <p>Each screen is crafted to make tracking effortless and progress impossible to ignore.</p>
+        </div>
+
+        <div class="feature">
+          <div class="feature__text reveal">
+            <span class="kicker">Daily home</span>
+            <h3>Your whole routine, beautifully organized</h3>
+            <p>Every habit in one calm, glanceable list — with streaks, weekly progress, and a daily nudge that keeps your momentum alive.</p>
+            <ul class="ticks">
+              <li>Smart daily briefing</li>
+              <li>Filter by category</li>
+              <li>Four card styles</li>
+            </ul>
+          </div>
+          <div class="feature__media reveal">
+            <div class="phone"><div class="phone__notch"></div><img src="assets/hero-dark-blue.png" data-themed-hero alt="Habits home" /></div>
+          </div>
+        </div>
+
+        <div class="feature feature--rev">
+          <div class="feature__text reveal">
+            <span class="kicker">Statistics</span>
+            <h3>Watch your progress add up</h3>
+            <p>Real insights — completion trends, active streaks, and a status breakdown that turns effort into proof you can feel.</p>
+            <ul class="ticks">
+              <li>Daily, weekly &amp; monthly views</li>
+              <li>Completion trend chart</li>
+              <li>Total completions &amp; success rate</li>
+            </ul>
+          </div>
+          <div class="feature__media reveal">
+            <div class="phone"><div class="phone__notch"></div><img src="assets/feat-stats.png" alt="Statistics" /></div>
+          </div>
+        </div>
+
+        <div class="feature">
+          <div class="feature__text reveal">
+            <span class="kicker">Streaks</span>
+            <h3>Keep every streak alive 🔥</h3>
+            <p>Color‑coded streak bars make consistency addictive. Don't break the chain — and celebrate every best‑ever run.</p>
+            <ul class="ticks">
+              <li>Per‑habit streaks</li>
+              <li>Active &amp; best records</li>
+              <li>Motivating visual chains</li>
+            </ul>
+          </div>
+          <div class="feature__media reveal">
+            <div class="phone"><div class="phone__notch"></div><img src="assets/feat-streaks.png" alt="Streak details" /></div>
+          </div>
+        </div>
+
+        <div class="feature feature--rev">
+          <div class="feature__text reveal">
+            <span class="kicker">Consistency</span>
+            <h3>See your whole journey at a glance</h3>
+            <p>A contribution‑style heatmap turns months of small wins into one satisfying picture of progress.</p>
+            <ul class="ticks">
+              <li>Heatmap card style</li>
+              <li>History calendar</li>
+              <li>12‑week trends</li>
+            </ul>
+          </div>
+          <div class="feature__media reveal">
+            <div class="phone"><div class="phone__notch"></div><img src="assets/feat-heatmap.png" alt="Heatmap" /></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ THEMES ============ -->
+    <section class="section section--themes" id="themes">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="eyebrow">Make it yours</span>
+          <h2>Eight themes. <span class="grad">Light or dark.</span></h2>
+          <p>Tap a color to recolor this entire page — and the app — in real time. Then flip between light and dark.</p>
+        </div>
+
+        <div class="theme-pills reveal" id="themePills">
+          <button class="pill" data-accent="blue"><i style="--sw:#0A84FF"></i>Blue</button>
+          <button class="pill" data-accent="green"><i style="--sw:#32D74B"></i>Green</button>
+          <button class="pill" data-accent="orange"><i style="--sw:#FF9F0A"></i>Orange</button>
+          <button class="pill" data-accent="purple"><i style="--sw:#BF5AF2"></i>Purple</button>
+          <button class="pill" data-accent="pink"><i style="--sw:#FF375F"></i>Pink</button>
+          <button class="pill" data-accent="indigo"><i style="--sw:#5E5CE6"></i>Indigo</button>
+          <button class="pill" data-accent="mint"><i style="--sw:#00C7BE"></i>Mint</button>
+          <button class="pill" data-accent="rose"><i style="--sw:#FF6B9D"></i>Rose</button>
+          <button class="pill pill--mode" id="modeTogglePill">
+            <svg class="pill--mode__moon" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M12.7 2.3a1 1 0 0 0-1.1 1.4 7 7 0 0 1-9.2 9.2 1 1 0 0 0-1.3 1.3A9 9 0 1 0 12.7 2.3Z"/></svg>
+            <svg class="pill--mode__sun" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M12 17a5 5 0 1 1 0-10 5 5 0 0 1 0 10Zm0-15a1 1 0 0 1 1 1v1a1 1 0 0 1-2 0V3a1 1 0 0 1 1-1Zm0 17a1 1 0 0 1 1 1v1a1 1 0 0 1-2 0v-1a1 1 0 0 1 1-1ZM4 11a1 1 0 0 1 0 2H3a1 1 0 0 1 0-2h1Zm17 0a1 1 0 0 1 0 2h-1a1 1 0 0 1 0-2h1ZM5.6 4.2l.7.7A1 1 0 0 1 4.9 6.3l-.7-.7a1 1 0 0 1 1.4-1.4Zm12.8 12.8.7.7a1 1 0 0 1-1.4 1.4l-.7-.7a1 1 0 0 1 1.4-1.4ZM18.4 4.2A1 1 0 0 1 19.8 5.6l-.7.7a1 1 0 0 1-1.4-1.4l.7-.7ZM5.6 17l-.7.7A1 1 0 0 1 3.5 16.3l.7-.7A1 1 0 0 1 5.6 17Z"/></svg>
+            <span id="modeLabel">Dark</span>
+          </button>
+        </div>
+
+        <div class="theme-gallery reveal">
+          <div class="phone phone--sm"><div class="phone__notch"></div><img src="assets/hero-dark-blue.png" alt="Dark Blue theme" /></div>
+          <div class="phone phone--sm"><div class="phone__notch"></div><img src="assets/hero-dark-green.png" alt="Dark Green theme" /></div>
+          <div class="phone phone--sm phone--center"><div class="phone__notch"></div><img src="assets/hero-dark-mint.png" alt="Dark Mint theme" /></div>
+          <div class="phone phone--sm"><div class="phone__notch"></div><img src="assets/hero-light-blue.png" alt="Light Blue theme" /></div>
+          <div class="phone phone--sm"><div class="phone__notch"></div><img src="assets/hero-light-green.png" alt="Light Green theme" /></div>
+        </div>
+        <p class="theme-note reveal">…plus a custom accent color, light/dark/system mode, and four card layouts.</p>
+      </div>
+    </section>
+
+    <!-- ============ SCREENS GALLERY ============ -->
+    <section class="section" id="screens">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="eyebrow">A closer look</span>
+          <h2>Polished in <span class="grad">every detail</span></h2>
+          <p>Swipe through the experience.</p>
+        </div>
+      </div>
+      <div class="gallery" id="gallery">
+        <div class="gallery__track">
+          <img src="assets/gallery/01.png" alt="Habits" />
+          <img src="assets/gallery/02.png" alt="Statistics" />
+          <img src="assets/gallery/03.png" alt="Streaks" />
+          <img src="assets/gallery/04.png" alt="Habit detail" />
+          <img src="assets/gallery/05.png" alt="Heatmap" />
+          <img src="assets/gallery/06.png" alt="Themes" />
+          <img src="assets/gallery/07.png" alt="Calendar" />
+          <img src="assets/gallery/08.png" alt="Suggested habits" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ DOWNLOAD CTA ============ -->
+    <section class="cta" id="download">
+      <div class="cta__glow" aria-hidden="true"></div>
+      <div class="container cta__inner reveal">
+        <img src="assets/logo.png" alt="Habinote icon" class="cta__icon" />
+        <h2>Start building better habits today</h2>
+        <p>Free to download. Your future self will thank you.</p>
+        <a class="appstore-badge appstore-badge--lg" data-appstore href="#" aria-label="Download on the App Store">
+          <svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path fill="currentColor" d="M16.36 12.83c.02 2.3 2.02 3.07 2.04 3.08-.02.05-.32 1.1-1.06 2.18-.64.94-1.3 1.87-2.35 1.89-1.02.02-1.35-.6-2.52-.6-1.17 0-1.54.58-2.5.62-1 .04-1.77-1.01-2.42-1.95-1.32-1.92-2.33-5.42-.97-7.78.67-1.17 1.88-1.91 3.19-1.93.99-.02 1.92.66 2.52.66.6 0 1.74-.82 2.93-.7.5.02 1.9.2 2.8 1.52-.07.05-1.67.98-1.65 2.92M14.5 6.9c.53-.64.89-1.53.79-2.42-.76.03-1.69.51-2.24 1.15-.49.56-.92 1.47-.8 2.33.85.07 1.71-.43 2.25-1.06"/></svg>
+          <span class="appstore-badge__txt"><small>Download on the</small><strong>App Store</strong></span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <a href="#top" class="brand">
+        <img src="assets/logo.png" alt="" class="brand__icon" />
+        <span class="brand__name">Habinote</span>
+      </a>
+      <nav class="footer__links">
+        <a href="#features">Features</a>
+        <a href="#themes">Themes</a>
+        <a href="#screens">Screens</a>
+        <a href="#download">Download</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="#" data-link="support">Support</a>
+      </nav>
+      <p class="footer__copy">© <span id="year"></span> Habinote. Crafted for people who keep showing up.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
